@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Testing / lint
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+
+# Data (keep only synthetic samples if needed)
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/sample_churn.csv
+data/processed/*
+!data/processed/.gitkeep
+
+# Model artifacts (generated)
+reports/*.joblib
+reports/figures/*
+!reports/figures/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Env / secrets
+.env
+.env.*
+*.pem
+*.key

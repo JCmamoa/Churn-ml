@@ -1,0 +1,42 @@
+# Training configuration for churn-ml
+target: churn
+id_columns:
+  - customer_id
+
+# Cost-aware thresholding: false negatives (missed churn) usually cost more.
+cost_fn: 5.0
+cost_fp: 1.0
+
+test_size: 0.2
+random_state: 42
+cv_folds: 5
+
+# Model candidates evaluated with stratified CV.
+models:
+  logistic_regression:
+    type: logistic_regression
+    params:
+      C: 1.0
+      max_iter: 1000
+      class_weight: balanced
+  random_forest:
+    type: random_forest
+    params:
+      n_estimators: 200
+      max_depth: 8
+      min_samples_leaf: 10
+      class_weight: balanced
+      n_jobs: -1
+
+# Features used by the pipeline (inferred types: numeric vs categorical).
+numeric_features:
+  - tenure_months
+  - monthly_charges
+  - total_charges
+  - support_tickets
+  - contract_months
+
+categorical_features:
+  - plan_type
+  - payment_method
+  - region
